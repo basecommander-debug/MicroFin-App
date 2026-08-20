@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>MicroFin App</title>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="brand"><div class="logo">MF</div><h1>MicroFin App</h1><p>Microfinance Management System</p></div>
+  <div class="loginbox">
+    <label>Username<input id="username" autocomplete="username" value="admin"></label>
+    <label>PIN<input id="pin" type="password" inputmode="numeric" maxlength="6" value="1234"></label>
+    <button class="primary" onclick="login()">Sign In</button>
+    <small>Demo accounts: admin / 1234 · officer / 1111 · cashier / 2222</small>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+<header>
+  <button class="menu" onclick="toggleNav()">☰</button>
+  <div><small>MicroFin App</small><h1 id="pageTitle">Dashboard</h1></div>
+  <button class="avatar" onclick="logout()">↪</button>
+</header>
+
+<aside id="nav">
+  <button data-page="dashboard">🏠 Dashboard</button>
+  <button data-page="customers">👥 Customers</button>
+  <button data-page="applications">📝 Applications</button>
+  <button data-page="loans">💰 Active Loans</button>
+  <button data-page="payments">💳 Payments</button>
+  <button data-page="collections">📍 Collections</button>
+  <button data-page="reports">📊 Reports</button>
+  <button data-page="staff">🔐 Staff & Security</button>
+</aside>
+
+<main>
+<section id="dashboard" class="page active">
+  <div class="welcome"><span id="welcome"></span><strong>MicroFin Overview</strong></div>
+  <div class="stats">
+    <div><span>Portfolio</span><b id="sPortfolio">J$0</b></div>
+    <div><span>Active Loans</span><b id="sLoans">0</b></div>
+    <div><span>Customers</span><b id="sCustomers">0</b></div>
+    <div><span>Arrears</span><b id="sArrears">J$0</b></div>
+  </div>
+  <div class="quick">
+    <button onclick="openPage('customers');openCustomer()">＋ New Customer</button>
+    <button onclick="openPage('applications');openApplication()">＋ Loan Application</button>
+    <button onclick="openPage('payments')">＋ Record Payment</button>
+  </div>
+  <div class="panel"><h2>Today's Activity</h2><div id="todayActivity"></div></div>
+</section>
+
+<section id="customers" class="page">
+  <div class="bar"><h2>Customers</h2><button class="primary small" onclick="openCustomer()">＋ Add</button></div>
+  <input class="search" placeholder="Search name, phone or ID" oninput="renderCustomers(this.value)">
+  <div id="customerList"></div>
+</section>
+
+<section id="applications" class="page">
+  <div class="bar"><h2>Loan Applications</h2><button class="primary small" onclick="openApplication()">＋ New</button></div>
+  <div id="applicationList"></div>
+</section>
+
+<section id="loans" class="page">
+  <div class="bar"><h2>Active Loans</h2></div>
+  <div id="loanList"></div>
+</section>
+
+<section id="payments" class="page">
+  <div class="bar"><h2>Payments</h2></div>
+  <div class="panel">
+    <label>Loan / Customer<select id="paymentLoan"></select></label>
+    <label>Amount (JMD)<input id="paymentAmount" type="number" min="1"></label>
+    <label>Method<select id="paymentMethod"><option>Cash</option><option>Bank Transfer</option><option>Mobile Money</option></select></label>
+    <button class="primary" onclick="recordPayment()">Record Payment</button>
+  </div>
+  <div id="paymentHistory"></div>
+</section>
+
+<section id="collections" class="page">
+  <h2>Collections</h2>
+  <div class="stats"><div><span>Due Today</span><b id="dueToday">J$0</b></div><div><span>Overdue</span><b id="overdue">J$0</b></div></div>
+  <div id="collectionList"></div>
+</section>
+
+<section id="reports" class="page">
+  <h2>Reports</h2>
+  <div class="reportgrid">
+    <button onclick="report('portfolio')">Portfolio Report</button>
+    <button onclick="report('collections')">Collections Report</button>
+    <button onclick="report('arrears')">Arrears Report</button>
+    <button onclick="report('disbursement')">Disbursement Report</button>
+  </div>
+  <div id="reportOutput" class="panel"></div>
+</section>
+
+<section id="staff" class="page">
+  <h2>Staff & Security</h2>
+  <div class="panel">
+    <p><b>Signed in as:</b> <span id="roleText"></span></p>
+    <p><b>Session:</b> Active</p>
+    <p><b>Storage:</b> Local prototype database</p>
+    <p class="warning">Do not use this prototype for real customer financial/identity information. A production deployment must use encrypted server-side storage, HTTPS, secure authentication, authorization, backups and audit logging.</p>
+    <button class="danger" onclick="resetDemo()">Reset Demo Data</button>
+  </div>
+</section>
+</main>
+
+<nav class="bottom">
+<button data-page="dashboard">⌂<span>Home</span></button>
+<button data-page="customers">👥<span>Customers</span></button>
+<button data-page="applications">＋<span>Loans</span></button>
+<button data-page="payments">💳<span>Pay</span></button>
+<button data-page="reports">▣<span>Reports</span></button>
+</nav>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
